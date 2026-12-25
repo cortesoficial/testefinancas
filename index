@@ -1,218 +1,420 @@
 
-"use client";
-
-import { useState } from "react";
-
-export default function Home() {
-  const [menu, setMenu] = useState("Visão geral");
-
-  const [renda] = useState(3500);
-  const [despesas] = useState(2450);
-  const [dividas] = useState(5800);
-
-  const saldo = renda - despesas;
-
-  const menus = [
-    "Visão geral",
-    "Receitas",
-    "Despesas",
-    "Minhas dívidas",
-    "Planejamento",
-    "Assistente IA",
-  ];
-
-  const money = (value: number) =>
-    value.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
-
-  return (
-    <main className="min-h-screen bg-slate-100 text-slate-800">
-      <div className="flex min-h-screen">
-
-        <aside className="hidden md:flex w-64 bg-slate-950 text-white p-6 flex-col">
-          <h1 className="text-2xl font-bold text-emerald-400">
-            teste financeiro
-          </h1>
-
-          <p className="text-xs text-slate-400 mt-2 mb-10">
-            SUA VIDA FINANCEIRA EM ORDEM
-          </p>
-
-          <nav className="space-y-2">
-            {menus.map((item) => (
-              <button
-                key={item}
-                onClick={() => setMenu(item)}
-                className={`w-full text-left p-3 rounded-xl ${
-                  menu === item
-                    ? "bg-emerald-600 text-white"
-                    : "text-slate-300 hover:bg-slate-800"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
-          </nav>
-
-          <div className="mt-auto text-xs text-slate-500">
-            Teste Financeiro © 2026
-          </div>
-        </aside>
-
-        <section className="flex-1 p-5 md:p-10">
-
-          <header className="flex justify-between items-center mb-10">
-            <div>
-              <p className="text-slate-500 text-sm">
-                Bem-vindo ao seu painel
-              </p>
-              <h2 className="text-2xl font-bold">{menu}</h2>
-            </div>
-
-            <div className="bg-white rounded-full px-4 py-2 shadow-sm">
-              <span className="text-sm font-semibold">
-                Minha conta
-              </span>
-            </div>
-          </header>
-
-          {menu === "Visão geral" && (
-            <>
-              <div className="bg-gradient-to-r from-emerald-800 to-slate-900 text-white rounded-3xl p-8 mb-8">
-                <p className="text-emerald-200">
-                  Organize hoje. Transforme seu amanhã.
-                </p>
-
-                <h2 className="text-3xl font-bold mt-3">
-                  Sua vida financeira merece atenção.
-                </h2>
-
-                <p className="mt-3 text-slate-300">
-                  Acompanhe seu dinheiro e construa um futuro mais tranquilo.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-
-                <Card
-                  title="Renda mensal"
-                  value={money(renda)}
-                  color="text-emerald-600"
-                />
-
-                <Card
-                  title="Despesas"
-                  value={money(despesas)}
-                  color="text-orange-600"
-                />
-
-                <Card
-                  title="Dívidas cadastradas"
-                  value={money(dividas)}
-                  color="text-red-600"
-                />
-
-                <Card
-                  title="Saldo disponível"
-                  value={money(saldo)}
-                  color="text-blue-600"
-                />
-
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
-
-                <div className="bg-white p-6 rounded-2xl shadow-sm">
-                  <h3 className="font-bold text-lg mb-4">
-                    Sua situação financeira
-                  </h3>
-
-                  <p className="text-sm text-slate-500">
-                    Percentual da renda comprometida
-                  </p>
-
-                  <div className="w-full bg-slate-100 h-4 rounded-full mt-4">
-                    <div
-                      className="bg-emerald-500 h-4 rounded-full"
-                      style={{
-                        width: `${Math.min(
-                          (despesas / renda) * 100,
-                          100
-                        )}%`,
-                      }}
-                    />
-                  </div>
-
-                  <p className="mt-3 font-semibold">
-                    {((despesas / renda) * 100).toFixed(1)}% da renda
-                  </p>
-                </div>
-
-                <div className="bg-white p-6 rounded-2xl shadow-sm">
-                  <h3 className="font-bold text-lg mb-4">
-                    Seu próximo passo
-                  </h3>
-
-                  <p className="text-slate-600 text-sm">
-                    Comece cadastrando suas receitas, despesas e dívidas.
-                    Assim poderemos montar seu planejamento financeiro.
-                  </p>
-
-                  <button
-                    onClick={() => setMenu("Assistente IA")}
-                    className="mt-5 bg-emerald-600 text-white px-5 py-3 rounded-xl hover:bg-emerald-700"
-                  >
-                    Conversar com a IA
-                  </button>
-                </div>
-
-              </div>
-            </>
-          )}
-
-          {menu !== "Visão geral" && (
-            <div className="bg-white rounded-2xl p-8 shadow-sm">
-              <h3 className="text-xl font-bold">{menu}</h3>
-              <p className="text-slate-500 mt-3">
-                Este módulo será desenvolvido na próxima etapa.
-              </p>
-
-              {menu === "Assistente IA" && (
-                <div className="mt-6 bg-emerald-50 rounded-xl p-5">
-                  <p className="font-semibold text-emerald-800">
-                    Olá! Sou seu assistente financeiro.
-                  </p>
-                  <p className="text-sm text-emerald-700 mt-2">
-                    Vamos trabalhar juntos para organizar sua vida financeira.
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-
-        </section>
-      </div>
-    </main>
-  );
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste Financeiro | Sua vida em equilíbrio</title>
+<style>
+:root {
+  --green:#10b981;
+  --dark:#102b46;
+  --bg:#f3f6f9;
+  --text:#243449;
+  --muted:#718096;
+  --white:#fff;
 }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+button,input,select{font:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--dark);color:white;padding:25px 18px;flex-shrink:0}
+.logo{font-size:23px;font-weight:bold;color:#34d399;margin-bottom:5px}
+.subtitle{font-size:10px;color:#a9c3d5;letter-spacing:1px;margin-bottom:35px}
+.menu button{display:block;width:100%;border:0;background:transparent;color:#d6e3ed;padding:14px;text-align:left;border-radius:10px;margin:5px 0;cursor:pointer}
+.menu button.active,.menu button:hover{background:#147e68;color:white}
+.sidebar-bottom{margin-top:50px;color:#a9c3d5;font-size:12px}
+main{flex:1;padding:30px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:12px}
+h1{font-size:25px;margin:0 0 7px}
+.muted{color:var(--muted);font-size:13px}
+.avatar{background:white;border-radius:30px;padding:12px 18px;font-size:13px}
+.hero{background:linear-gradient(110deg,#087c61,#102b46);padding:30px;border-radius:20px;color:white;margin-bottom:25px}
+.hero h2{font-size:27px;margin:12px 0}
+.hero p{color:#d5f3e9;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.card,.panel{background:white;border-radius:16px;padding:22px;box-shadow:0 3px 15px #18324b09}
+.card small{color:var(--muted)}
+.value{font-size:24px;font-weight:bold;margin-top:12px;overflow-wrap:anywhere}
+.green{color:#059669}.red{color:#dc5656}.blue{color:#2874c8}.orange{color:#d97706}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{margin-bottom:18px}
+.panel h3{margin:0 0 18px}
+.progress{height:12px;background:#e8edf1;border-radius:20px;overflow:hidden;margin:14px 0}
+.progress div{height:100%;background:var(--green);width:0}
+button.primary{background:var(--green);border:0;color:white;padding:12px 18px;border-radius:9px;cursor:pointer;font-weight:bold}
+button.primary:hover{background:#059669}
+button.danger{background:#fff0f0;color:#c43c3c;border:0;padding:7px 10px;border-radius:7px;cursor:pointer}
+input,select{width:100%;padding:12px;border:1px solid #dce4eb;border-radius:9px;margin:7px 0 14px;background:white}
+label{font-size:13px;font-weight:bold}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:12px 8px;text-align:left;border-bottom:1px solid #edf0f3}
+th{color:var(--muted)}
+.tag{padding:5px 8px;background:#e8f8f1;color:#087b58;border-radius:20px;font-size:11px}
+.chat{height:350px;overflow:auto;background:#f7f9fb;border-radius:12px;padding:15px;margin-bottom:12px}
+.message{padding:12px 14px;border-radius:12px;margin:9px 0;max-width:90%;line-height:1.5;font-size:14px;white-space:pre-wrap}
+.bot{background:#e6f5ee}
+.user{background:#dcecff;margin-left:auto}
+.chatrow{display:flex;gap:8px}
+.chatrow input{margin:0}
+.chatrow button{white-space:nowrap}
+.hidden{display:none}
+.notice{font-size:12px;color:var(--muted);line-height:1.6}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.mobile-menu{display:none}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+ .layout{display:block}.sidebar{width:100%;padding:15px}
+ .subtitle,.sidebar-bottom{display:none}.logo{margin-bottom:12px}
+ .menu{display:flex;overflow-x:auto;gap:5px}
+ .menu button{white-space:nowrap;width:auto;padding:10px}
+ main{padding:16px}.columns{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr 1fr;gap:9px}
+ .card,.panel{padding:15px}.value{font-size:19px}
+ .hero{padding:20px}.hero h2{font-size:22px}
+ .formgrid{grid-template-columns:1fr}
+ table{font-size:11px}
+ th,td{padding:9px 4px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
 
-function Card({
-  title,
-  value,
-  color,
-}: {
-  title: string;
-  value: string;
-  color: string;
-}) {
-  return (
-    <div className="bg-white p-6 rounded-2xl shadow-sm">
-      <p className="text-sm text-slate-500">{title}</p>
-      <h3 className={`text-2xl font-bold mt-3 ${color}`}>
-        {value}
-      </h3>
+<aside class="sidebar">
+  <div class="logo">◈ teste financeiro</div>
+  <div class="subtitle">SUA VIDA FINANCEIRA EM ORDEM</div>
+  <nav class="menu" id="menu">
+    <button class="active" data-page="inicio">⌂ Visão geral</button>
+    <button data-page="receitas">＋ Receitas</button>
+    <button data-page="despesas">− Despesas</button>
+    <button data-page="dividas">▤ Minhas dívidas</button>
+    <button data-page="planejamento">◎ Planejamento</button>
+    <button data-page="assistente">✦ Assistente IA</button>
+  </nav>
+  <div class="sidebar-bottom">Teste Financeiro © 2026</div>
+</aside>
+
+<main>
+<header class="topbar">
+  <div>
+    <h1 id="pageTitle">Visão geral</h1>
+    <div class="muted">Organize hoje. Transforme seu amanhã.</div>
+  </div>
+  <div class="avatar">👤 Minha conta</div>
+</header>
+
+<section id="inicio" class="page">
+  <div class="hero">
+    <span>SEU NOVO COMEÇO FINANCEIRO</span>
+    <h2>Cuide melhor do seu dinheiro.</h2>
+    <p>Conheça sua situação, organize suas contas e construa um futuro mais tranquilo.</p>
+    <button class="primary" onclick="showPage('assistente')">Conversar com assistente</button>
+  </div>
+  <div class="grid">
+    <div class="card"><small>Receitas do mês</small><div class="value green" id="totalIncome">R$ 0,00</div></div>
+    <div class="card"><small>Despesas do mês</small><div class="value orange" id="totalExpense">R$ 0,00</div></div>
+    <div class="card"><small>Total das dívidas</small><div class="value red" id="totalDebt">R$ 0,00</div></div>
+    <div class="card"><small>Saldo do mês</small><div class="value blue" id="balance">R$ 0,00</div></div>
+  </div>
+  <div class="columns">
+    <div class="panel">
+      <h3>Comprometimento da renda</h3>
+      <div class="muted">Quanto da sua renda está sendo utilizado?</div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <strong id="progressText">0% comprometido</strong>
     </div>
-  );
+    <div class="panel">
+      <h3>Seu próximo passo</h3>
+      <p class="muted">Cadastre suas receitas, despesas e dívidas para entender sua situação financeira.</p>
+      <button class="primary" onclick="showPage('planejamento')">Ver meu planejamento</button>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Últimos lançamentos</h3>
+    <div id="recent"></div>
+  </div>
+</section>
+
+<section id="receitas" class="page hidden">
+  <div class="panel">
+    <h3>Cadastrar receita</h3>
+    <form onsubmit="addItem(event,'receita')">
+      <label>Descrição</label><input id="receitaName" required placeholder="Ex.: Salário">
+      <div class="formgrid">
+        <div><label>Valor (R$)</label><input id="receitaValue" type="number" min="0.01" step="0.01" required></div>
+        <div><label>Data</label><input id="receitaDate" type="date" required></div>
+      </div>
+      <button class="primary">Adicionar receita</button>
+    </form>
+  </div>
+  <div class="panel"><h3>Minhas receitas</h3><div id="receitaList"></div></div>
+</section>
+
+<section id="despesas" class="page hidden">
+  <div class="panel">
+    <h3>Cadastrar despesa</h3>
+    <form onsubmit="addItem(event,'despesa')">
+      <label>Descrição</label><input id="despesaName" required placeholder="Ex.: Aluguel">
+      <div class="formgrid">
+        <div><label>Valor (R$)</label><input id="despesaValue" type="number" min="0.01" step="0.01" required></div>
+        <div><label>Data</label><input id="despesaDate" type="date" required></div>
+      </div>
+      <label>Categoria</label>
+      <select id="despesaCategory">
+        <option>Moradia</option><option>Alimentação</option><option>Transporte</option>
+        <option>Saúde</option><option>Educação</option><option>Lazer</option><option>Outros</option>
+      </select>
+      <button class="primary">Adicionar despesa</button>
+    </form>
+  </div>
+  <div class="panel"><h3>Minhas despesas</h3><div id="despesaList"></div></div>
+</section>
+
+<section id="dividas" class="page hidden">
+  <div class="panel">
+    <h3>Cadastrar dívida</h3>
+    <form onsubmit="addItem(event,'divida')">
+      <label>Credor ou descrição</label><input id="dividaName" required placeholder="Ex.: Cartão de crédito">
+      <div class="formgrid">
+        <div><label>Valor atual (R$)</label><input id="dividaValue" type="number" min="0.01" step="0.01" required></div>
+        <div><label>Juros mensais (%)</label><input id="dividaInterest" type="number" min="0" step="0.01" value="0"></div>
+      </div>
+      <label>Vencimento</label><input id="dividaDate" type="date">
+      <button class="primary">Cadastrar dívida</button>
+    </form>
+  </div>
+  <div class="panel"><h3>Minhas dívidas</h3><div id="dividaList"></div></div>
+</section>
+
+<section id="planejamento" class="page hidden">
+  <div class="panel">
+    <h3>Seu planejamento financeiro</h3>
+    <p class="muted">Uma visão baseada nos lançamentos do mês atual.</p>
+    <div class="grid">
+      <div><small>Receitas</small><div class="value green" id="planIncome">R$ 0</div></div>
+      <div><small>Despesas</small><div class="value orange" id="planExpense">R$ 0</div></div>
+    </div>
+    <hr style="border:0;border-top:1px solid #eee">
+    <h3 id="planResult">Cadastre seus dados para começar.</h3>
+    <p id="planAdvice" class="muted"></p>
+  </div>
+  <div class="panel">
+    <h3>Meta de economia mensal</h3>
+    <label>Quanto deseja guardar por mês? (R$)</label>
+    <input id="goal" type="number" min="0" step="0.01" placeholder="Ex.: 200">
+    <button class="primary" onclick="saveGoal()">Salvar minha meta</button>
+    <p id="goalMessage" class="muted"></p>
+  </div>
+</section>
+
+<section id="assistente" class="page hidden">
+  <div class="panel">
+    <h3>✦ Seu assistente financeiro</h3>
+    <p class="muted">Converse sobre orçamento, dívidas, economia e organização financeira.</p>
+    <div class="chat" id="chat">
+      <div class="message bot">Olá! Sou seu assistente financeiro. 😊
+
+Posso ajudar você a entender seu orçamento, organizar suas dívidas e pensar em maneiras de economizar.
+
+O que gostaria de organizar primeiro?</div>
+    </div>
+    <form class="chatrow" onsubmit="sendMessage(event)">
+      <input id="chatInput" placeholder="Digite sua pergunta..." required>
+      <button class="primary">Enviar</button>
+    </form>
+    <p class="notice">Assistente inicial demonstrativo, com respostas baseadas em regras e nos dados cadastrados. A conexão com IA generativa será adicionada posteriormente.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const KEY = "testeFinanceiroDadosV1";
+let data = JSON.parse(localStorage.getItem(KEY) || '{"receita":[],"despesa":[],"divida":[],"goal":0}');
+
+const money = n => Number(n || 0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const today = () => new Date().toISOString().slice(0,10);
+const currentMonth = today().slice(0,7);
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(data));
+  render();
 }
+
+function monthTotal(type){
+  return data[type].filter(x=>x.date && x.date.slice(0,7)===currentMonth)
+    .reduce((sum,x)=>sum+Number(x.value),0);
+}
+
+function total(type){
+  return data[type].reduce((sum,x)=>sum+Number(x.value),0);
+}
+
+function addItem(event,type){
+  event.preventDefault();
+  const name=document.getElementById(type+"Name").value.trim();
+  const value=Number(document.getElementById(type+"Value").value);
+  const date=document.getElementById(type+"Date").value || today();
+
+  if(!name || !Number.isFinite(value) || value<=0){
+    alert("Informe uma descrição e um valor válido.");
+    return;
+  }
+
+  const item={id:Date.now()+Math.random(),name,value,date};
+
+  if(type==="divida"){
+    item.interest=Number(document.getElementById("dividaInterest").value||0);
+  }
+  if(type==="despesa"){
+    item.category=document.getElementById("despesaCategory").value;
+  }
+
+  data[type].push(item);
+  event.target.reset();
+  save();
+  alert("Cadastro realizado!");
+}
+
+function removeItem(type,id){
+  if(!confirm("Deseja excluir este lançamento?"))return;
+  data[type]=data[type].filter(x=>x.id!==id);
+  save();
+}
+
+function list(type){
+  const items=[...data[type]].sort((a,b)=>b.date.localeCompare(a.date));
+  if(!items.length)return '<div class="empty">Nenhum registro cadastrado ainda.</div>';
+
+  return `<div style="overflow-x:auto"><table>
+  <thead><tr><th>Descrição</th><th>Data</th><th>Valor</th><th>Ação</th></tr></thead>
+  <tbody>${items.map(x=>`<tr>
+  <td>${escapeHTML(x.name)}${x.category?'<br><small>'+escapeHTML(x.category)+'</small>':''}</td>
+  <td>${x.date.split("-").reverse().join("/")}</td>
+  <td>${money(x.value)}</td>
+  <td><button class="danger" onclick="removeItem('${type}',${x.id})">Excluir</button></td>
+  </tr>`).join("")}</tbody></table></div>`;
+}
+
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function render(){
+  const income=monthTotal("receita");
+  const expense=monthTotal("despesa");
+  const debt=total("divida");
+  const balance=income-expense;
+  const percent=income>0?Math.min(100,expense/income*100):0;
+
+  document.getElementById("totalIncome").textContent=money(income);
+  document.getElementById("totalExpense").textContent=money(expense);
+  document.getElementById("totalDebt").textContent=money(debt);
+  document.getElementById("balance").textContent=money(balance);
+  document.getElementById("balance").className="value "+(balance>=0?"blue":"red");
+  document.getElementById("progressBar").style.width=percent+"%";
+  document.getElementById("progressText").textContent=percent.toFixed(1)+"% da renda comprometida";
+
+  ["receita","despesa","divida"].forEach(type=>{
+    document.getElementById(type+"List").innerHTML=list(type);
+  });
+
+  const recent=[...data.receita.map(x=>({...x,type:"Receita"})),
+    ...data.despesa.map(x=>({...x,type:"Despesa"})),
+    ...data.divida.map(x=>({...x,type:"Dívida"}))]
+    .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+
+  document.getElementById("recent").innerHTML=recent.length?
+    `<div style="overflow-x:auto"><table><tr><th>Descrição</th><th>Tipo</th><th>Valor</th></tr>
+    ${recent.map(x=>`<tr><td>${escapeHTML(x.name)}</td><td>${x.type}</td><td>${money(x.value)}</td></tr>`).join("")}</table></div>`:
+    '<div class="empty">Seus lançamentos aparecerão aqui.</div>';
+
+  document.getElementById("planIncome").textContent=money(income);
+  document.getElementById("planExpense").textContent=money(expense);
+
+  const result=document.getElementById("planResult");
+  const advice=document.getElementById("planAdvice");
+
+  if(!income && !expense){
+    result.textContent="Cadastre seus dados para começar.";
+    advice.textContent="Seu planejamento será calculado automaticamente.";
+  }else if(balance<0){
+    result.textContent="Atenção: suas despesas superam suas receitas.";
+    advice.textContent="Revise os gastos, priorize necessidades essenciais e evite assumir novas parcelas.";
+  }else{
+    result.textContent="Seu saldo mensal é "+money(balance);
+    advice.textContent="Avalie uma meta de economia que caiba no orçamento, sem comprometer despesas essenciais.";
+  }
+
+  document.getElementById("goal").value=data.goal||"";
+}
+
+function saveGoal(){
+  data.goal=Number(document.getElementById("goal").value||0);
+  if(data.goal<0){alert("Informe um valor válido.");return;}
+  save();
+  document.getElementById("goalMessage").textContent="Meta salva: "+money(data.goal)+" por mês.";
+}
+
+function showPage(page){
+  document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+  document.querySelectorAll(".menu button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
+  });
+  const names={inicio:"Visão geral",receitas:"Receitas",despesas:"Despesas",
+    dividas:"Minhas dívidas",planejamento:"Planejamento",assistente:"Assistente financeiro"};
+  document.getElementById("pageTitle").textContent=names[page];
+}
+
+document.querySelectorAll(".menu button").forEach(b=>{
+  b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+function sendMessage(event){
+  event.preventDefault();
+  const input=document.getElementById("chatInput");
+  const question=input.value.trim();
+  if(!question)return;
+
+  addMessage(question,"user");
+  input.value="";
+
+  const q=question.toLowerCase();
+  const income=monthTotal("receita");
+  const expense=monthTotal("despesa");
+  const debt=total("divida");
+  const balance=income-expense;
+  let answer="Vamos começar organizando sua situação. Cadastre suas receitas, despesas e dívidas para que eu possa ajudar com uma análise mais precisa.";
+
+  if(q.includes("ganho")||q.includes("renda")||q.includes("salário")||q.includes("salario")){
+    answer=`Suas receitas cadastradas neste mês somam ${money(income)}. Suas despesas somam ${money(expense)}. Seu saldo é ${money(balance)}. Vamos analisar seus gastos e identificar oportunidades de organização.`;
+  }else if(q.includes("dívida")||q.includes("divida")||q.includes("devendo")){
+    answer=`Você tem ${money(debt)} em dívidas cadastradas. Primeiro, confira os juros, vencimentos e condições de cada dívida. Priorize despesas essenciais e procure negociar diretamente com os credores. Evite assumir parcelas que não cabem no orçamento.`;
+  }else if(q.includes("econom")||q.includes("guardar")||q.includes("poupar")){
+    answer=`Seu saldo cadastrado neste mês é ${money(balance)}. Uma possibilidade é definir uma meta pequena e realista, depois de garantir as despesas essenciais. Sua meta atual é ${money(data.goal)}.`;
+  }else if(q.includes("comprar")||q.includes("compra")||q.includes("parcel")){
+    answer=`Antes de comprar, verifique o valor total, os juros, o número de parcelas e se a prestação cabe no orçamento dos próximos meses. Seu saldo atual cadastrado é ${money(balance)}.`;
+  }else if(q.includes("situação")||q.includes("situacao")||q.includes("analisar")||q.includes("resumo")){
+    answer=`Seu resumo financeiro deste mês:\nReceitas: ${money(income)}\nDespesas: ${money(expense)}\nSaldo: ${money(balance)}\nDívidas cadastradas: ${money(debt)}.\n\n${balance<0?"Atenção: existe um déficit no orçamento.":"Continue acompanhando seus gastos e planejando suas metas."}`;
+  }
+
+  setTimeout(()=>addMessage(answer,"bot"),350);
+}
+
+function addMessage(text,type){
+  const chat=document.getElementById("chat");
+  const div=document.createElement("div");
+  div.className="message "+type;
+  div.textContent=text;
+  chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
+}
+
+render();
+</script>
+</body>
+</html>
