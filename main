@@ -1,0 +1,218 @@
+
+"use client";
+
+import { useState } from "react";
+
+export default function Home() {
+  const [menu, setMenu] = useState("Visão geral");
+
+  const [renda] = useState(3500);
+  const [despesas] = useState(2450);
+  const [dividas] = useState(5800);
+
+  const saldo = renda - despesas;
+
+  const menus = [
+    "Visão geral",
+    "Receitas",
+    "Despesas",
+    "Minhas dívidas",
+    "Planejamento",
+    "Assistente IA",
+  ];
+
+  const money = (value: number) =>
+    value.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    });
+
+  return (
+    <main className="min-h-screen bg-slate-100 text-slate-800">
+      <div className="flex min-h-screen">
+
+        <aside className="hidden md:flex w-64 bg-slate-950 text-white p-6 flex-col">
+          <h1 className="text-2xl font-bold text-emerald-400">
+            teste financeiro
+          </h1>
+
+          <p className="text-xs text-slate-400 mt-2 mb-10">
+            SUA VIDA FINANCEIRA EM ORDEM
+          </p>
+
+          <nav className="space-y-2">
+            {menus.map((item) => (
+              <button
+                key={item}
+                onClick={() => setMenu(item)}
+                className={`w-full text-left p-3 rounded-xl ${
+                  menu === item
+                    ? "bg-emerald-600 text-white"
+                    : "text-slate-300 hover:bg-slate-800"
+                }`}
+              >
+                {item}
+              </button>
+            ))}
+          </nav>
+
+          <div className="mt-auto text-xs text-slate-500">
+            Teste Financeiro © 2026
+          </div>
+        </aside>
+
+        <section className="flex-1 p-5 md:p-10">
+
+          <header className="flex justify-between items-center mb-10">
+            <div>
+              <p className="text-slate-500 text-sm">
+                Bem-vindo ao seu painel
+              </p>
+              <h2 className="text-2xl font-bold">{menu}</h2>
+            </div>
+
+            <div className="bg-white rounded-full px-4 py-2 shadow-sm">
+              <span className="text-sm font-semibold">
+                Minha conta
+              </span>
+            </div>
+          </header>
+
+          {menu === "Visão geral" && (
+            <>
+              <div className="bg-gradient-to-r from-emerald-800 to-slate-900 text-white rounded-3xl p-8 mb-8">
+                <p className="text-emerald-200">
+                  Organize hoje. Transforme seu amanhã.
+                </p>
+
+                <h2 className="text-3xl font-bold mt-3">
+                  Sua vida financeira merece atenção.
+                </h2>
+
+                <p className="mt-3 text-slate-300">
+                  Acompanhe seu dinheiro e construa um futuro mais tranquilo.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+                <Card
+                  title="Renda mensal"
+                  value={money(renda)}
+                  color="text-emerald-600"
+                />
+
+                <Card
+                  title="Despesas"
+                  value={money(despesas)}
+                  color="text-orange-600"
+                />
+
+                <Card
+                  title="Dívidas cadastradas"
+                  value={money(dividas)}
+                  color="text-red-600"
+                />
+
+                <Card
+                  title="Saldo disponível"
+                  value={money(saldo)}
+                  color="text-blue-600"
+                />
+
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+
+                <div className="bg-white p-6 rounded-2xl shadow-sm">
+                  <h3 className="font-bold text-lg mb-4">
+                    Sua situação financeira
+                  </h3>
+
+                  <p className="text-sm text-slate-500">
+                    Percentual da renda comprometida
+                  </p>
+
+                  <div className="w-full bg-slate-100 h-4 rounded-full mt-4">
+                    <div
+                      className="bg-emerald-500 h-4 rounded-full"
+                      style={{
+                        width: `${Math.min(
+                          (despesas / renda) * 100,
+                          100
+                        )}%`,
+                      }}
+                    />
+                  </div>
+
+                  <p className="mt-3 font-semibold">
+                    {((despesas / renda) * 100).toFixed(1)}% da renda
+                  </p>
+                </div>
+
+                <div className="bg-white p-6 rounded-2xl shadow-sm">
+                  <h3 className="font-bold text-lg mb-4">
+                    Seu próximo passo
+                  </h3>
+
+                  <p className="text-slate-600 text-sm">
+                    Comece cadastrando suas receitas, despesas e dívidas.
+                    Assim poderemos montar seu planejamento financeiro.
+                  </p>
+
+                  <button
+                    onClick={() => setMenu("Assistente IA")}
+                    className="mt-5 bg-emerald-600 text-white px-5 py-3 rounded-xl hover:bg-emerald-700"
+                  >
+                    Conversar com a IA
+                  </button>
+                </div>
+
+              </div>
+            </>
+          )}
+
+          {menu !== "Visão geral" && (
+            <div className="bg-white rounded-2xl p-8 shadow-sm">
+              <h3 className="text-xl font-bold">{menu}</h3>
+              <p className="text-slate-500 mt-3">
+                Este módulo será desenvolvido na próxima etapa.
+              </p>
+
+              {menu === "Assistente IA" && (
+                <div className="mt-6 bg-emerald-50 rounded-xl p-5">
+                  <p className="font-semibold text-emerald-800">
+                    Olá! Sou seu assistente financeiro.
+                  </p>
+                  <p className="text-sm text-emerald-700 mt-2">
+                    Vamos trabalhar juntos para organizar sua vida financeira.
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+        </section>
+      </div>
+    </main>
+  );
+}
+
+function Card({
+  title,
+  value,
+  color,
+}: {
+  title: string;
+  value: string;
+  color: string;
+}) {
+  return (
+    <div className="bg-white p-6 rounded-2xl shadow-sm">
+      <p className="text-sm text-slate-500">{title}</p>
+      <h3 className={`text-2xl font-bold mt-3 ${color}`}>
+        {value}
+      </h3>
+    </div>
+  );
+}
